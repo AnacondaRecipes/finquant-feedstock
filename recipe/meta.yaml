@@ -1,0 +1,68 @@
+{% set name = "finquant" %}
+{% set version = "0.7.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/FinQuant-{{ version }}.tar.gz
+  sha256: 9af7da2e7b91f19e624689e5ebea9ba6672f9525eeb30a2990a69775a3c18023
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  skip: true  # [py<310]
+
+requirements:
+  host:
+    - pip
+    - python
+    - wheel
+    - setuptools
+  run:
+    - python
+    - numpy >=1.22.0
+    - scipy >=1.2.0
+    - pandas >=2.0
+    - matplotlib-base >=3.0
+    - quandl >=3.4.5
+    - yfinance >=0.1.43
+    - scikit-learn >=1.3.0
+
+test:
+  source_files:
+    - tests
+  imports:
+    - finquant
+    - finquant.asset
+    - finquant.data_types
+    - finquant.efficient_frontier
+    - finquant.exceptions
+    - finquant.market
+    - finquant.minimise_fun
+    - finquant.monte_carlo
+    - finquant.quants
+    - finquant.returns
+    - finquant.stock
+    - finquant.type_utilities
+  commands:
+    - pip check
+    - pytest -v tests
+  requires:
+    - pip
+    - pytest
+
+about:
+  home: https://github.com/fmilthaler/FinQuant
+  summary: A program for financial portfolio management, analysis and optimisation
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE.txt
+  description: FinQuant is a program for financial portfolio management, analysis and optimisation.
+  dev_url: https://github.com/fmilthaler/FinQuant
+  doc_url: https://finquant.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - snegireff
